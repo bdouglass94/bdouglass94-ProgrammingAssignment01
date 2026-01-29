@@ -47,8 +47,8 @@ public class TicketBoard {
     }
 
     private void merge(Ticket[] arr, Ticket[] temp, int left, int mid, int rightExclusive) {
-        int i = left;      // left half pointer
-        int j = mid;       // right half pointer
+        int i = left;      // left half-pointer
+        int j = mid;       // right half-pointer
         int k = left;      // temp pointer
 
         while (i < mid && j < rightExclusive) {
@@ -71,7 +71,7 @@ public class TicketBoard {
             temp[k++] = arr[j++];
         }
 
-        // copy back to original array
+        // copy back to an original array
         for (int idx = left; idx < rightExclusive; idx++) {
             arr[idx] = temp[idx];
         }
@@ -84,7 +84,18 @@ public class TicketBoard {
     // Implement iterative binary search on the array.
     // ---------------------------------------------------------
     public Ticket findByIdBinarySearch(int id) {
-        // TODO #5
+        int low = 0;
+        int high = size - 1;
+        while (low <= high) {
+            int mid = low + (high - low) / 2;
+            int midId = tickets[mid].getId();
+            if (midId == id) return tickets[mid];
+            if (midId < id) {
+                low = mid + 1;
+            } else {
+                high = mid - 1;
+            }
+        }
         return null;
     }
 
